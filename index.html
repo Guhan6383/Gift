@@ -49,8 +49,8 @@ $("view").onclick=()=>{$("view").hidden=true;$("grid").className="";
 document.querySelectorAll(".g").forEach((b,i)=>{const c=document.createElement("span");c.className="cover";c.textContent="🎁";c.style.animationDelay=`${i*.1}s, ${1+i*.35}s`;b.append(c);setTimeout(()=>b.disabled=false,1700+i*350)})};
 $("confirm").onclick=async()=>{const i=pick,g=G[i],btn=$("confirm");btn.disabled=true;btn.textContent="Sending…";$("err").textContent="";
 const stop=new AbortController(),t=setTimeout(()=>stop.abort(),20000);
-try{const r=await fetch("https://formsubmit.co/ajax/starmugam12@gmail.com",{method:"POST",signal:stop.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
-body:JSON.stringify({_subject:"BuBu chose: "+g.n,gift:g.n,photo:location.href.split("?")[0]+"?sent="+i,_captcha:"false"})});
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:stop.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
+body:JSON.stringify({access_key:"c7446e82-7ef5-4c43-87aa-cce359073254",subject:"BuBu chose: "+g.n,gift:g.n,photo:location.href.split("?")[0]+"?sent="+i})});
 const d=await r.json();if(String(d.success)!=="true")throw new Error(d.message||"Not sent");show(i)}
 catch(e){btn.disabled=false;btn.textContent="Try again 💜";$("err").textContent="Not sent: "+e.message}
 finally{clearTimeout(t)}};
